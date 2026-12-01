@@ -16,3 +16,12 @@ order by format_date("%G", date)
 ------------------------------------------------------------------------------------------------
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ------------------------------------------------------------------------------------------------
+
+SELECT DISTINCT
+  format_date("%G", date) AS Year,
+  format_date("%Q", date) AS Quarter,
+  format_date("%B", date) AS Month,
+  format_date("%U", date) AS Week,
+  date AS Day
+FROM `my-sql-project-513018.campaign_data.daily_performance`
+ORDER BY date;
