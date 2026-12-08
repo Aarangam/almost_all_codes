@@ -21,3 +21,19 @@ FROM
         LEFT JOIN
     channels ch ON ca.channel_id = ch.channel_id
 order by campaign_id;
+
+Q3: "SQL-01-003"
+
+SELECT 
+    ord.order_id, 
+    ord.order_date, 
+    cu.first_name, 
+    cu.last_name
+FROM
+    orders ord
+        INNER JOIN
+    customers cu ON ord.customer_id = cu.customer_id
+WHERE
+    ord.status = 'delivered'
+        AND ord.order_date LIKE '2026-03%'
+ORDER BY order_date , order_id;
