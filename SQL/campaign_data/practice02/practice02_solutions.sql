@@ -37,3 +37,14 @@ WHERE
     ord.status = 'delivered'
         AND ord.order_date LIKE '2026-03%'
 ORDER BY order_date , order_id;
+
+Q4: "SQL-01-004"
+
+SELECT 
+    ch.channel_id, ch.channel_name
+FROM
+    channels ch
+        LEFT JOIN
+    campaigns ca ON ch.channel_id = ca.channel_id
+WHERE
+    campaign_name IS NULL;
