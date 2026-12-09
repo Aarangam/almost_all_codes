@@ -69,3 +69,12 @@ group by 1,2,3
 
 Q6: "SQL-01-006"
 
+SELECT 
+    ch.channel_name, 
+    COUNT(c.campaign_name) AS Count_of_Campaign
+FROM
+    campaigns c
+        RIGHT JOIN
+    channels ch ON c.channel_id = ch.channel_id
+GROUP BY 1
+ORDER BY 2 DESC , 1
