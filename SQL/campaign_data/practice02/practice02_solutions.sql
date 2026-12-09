@@ -48,3 +48,20 @@ FROM
     campaigns ca ON ch.channel_id = ca.channel_id
 WHERE
     campaign_name IS NULL;
+
+Q5: "SQL-01-005"
+
+SELECT 
+    oi.order_id,
+    o.order_date,
+    p.product_name,
+    sum(oi.quantity) AS Quantity,
+    sum(oi.unit_price) AS Unit_Price,
+    (sum(oi.quantity)*sum(oi.unit_price)) AS Line_Total
+FROM
+    order_items oi
+        INNER JOIN
+    orders o ON oi.order_id = o.order_id
+		INNER JOIN
+	products p ON oi.product_id=p.product_id
+group by 1,2,3
