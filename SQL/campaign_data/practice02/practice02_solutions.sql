@@ -64,4 +64,8 @@ FROM
     orders o ON oi.order_id = o.order_id
 		INNER JOIN
 	products p ON oi.product_id=p.product_id
+WHERE oi.order_id = "1009"
 group by 1,2,3
+
+Q6: "SQL-01-006"
+
