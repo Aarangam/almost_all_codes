@@ -78,3 +78,14 @@ FROM
     channels ch ON c.channel_id = ch.channel_id
 GROUP BY 1
 ORDER BY 2 DESC , 1
+
+Q7: "SQL-01-007"
+
+SELECT p.product_id,
+       p.product_name,
+       i.quantity_on_hand AS us_stock
+FROM products AS p
+LEFT JOIN inventory AS i
+       ON i.product_id = p.product_id
+      AND i.warehouse  = 'US'
+ORDER BY p.product_id;
