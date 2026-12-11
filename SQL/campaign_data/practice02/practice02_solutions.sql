@@ -89,3 +89,5 @@ LEFT JOIN inventory AS i
        ON i.product_id = p.product_id
       AND i.warehouse  = 'US'
 ORDER BY p.product_id;
+
+Q8: "SQL-01-008"
