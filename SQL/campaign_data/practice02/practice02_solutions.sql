@@ -91,3 +91,4 @@ LEFT JOIN inventory AS i
 ORDER BY p.product_id;
 
 Q8: "SQL-01-008"
+
