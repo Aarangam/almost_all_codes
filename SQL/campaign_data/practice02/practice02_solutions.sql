@@ -105,3 +105,13 @@ FROM
     campaign_daily_stats cds ON si.campaign_id = cds.campaign_id
         AND si.stat_date = cds.stat_date
 ORDER BY si.import_id
+
+Q9: "SQL-01-009"
+
+select 
+	employee_id,
+    concat(first_name," ",last_name) AS Employee_name,
+    job_title
+    from employees
+    order by 1
+
