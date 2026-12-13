@@ -111,7 +111,8 @@ Q9: "SQL-01-009"
 select 
 	employee_id,
     concat(first_name," ",last_name) AS Employee_name,
-    job_title
+    job_title,
+    manager_id
     from employees
     order by 1
 
