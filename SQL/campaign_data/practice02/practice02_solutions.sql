@@ -92,3 +92,16 @@ ORDER BY p.product_id;
 
 Q8: "SQL-01-008"
 
+SELECT 
+    si.import_id,
+    si.campaign_id,
+    si.stat_date,
+    si.clicks AS Imported_Clicks,
+    cds.clicks AS Final_Clicks,
+    (cds.clicks - si.clicks) AS Click_diff
+FROM
+    stats_import si
+        INNER JOIN
+    campaign_daily_stats cds ON si.campaign_id = cds.campaign_id
+        AND si.stat_date = cds.stat_date
+ORDER BY si.import_id
