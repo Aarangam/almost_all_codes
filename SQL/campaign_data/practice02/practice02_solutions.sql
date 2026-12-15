@@ -108,11 +108,13 @@ ORDER BY si.import_id
 
 Q9: "SQL-01-009"
 
-select 
-	employee_id,
+with e1 as (select 
+	employee_id AS id,
     concat(first_name," ",last_name) AS Employee_name,
-    job_title,
-    manager_id
+    job_title as title,
+    manager_id m_id
     from employees
-    order by 1
+    order by 1)
+    
+select * from e1
 
