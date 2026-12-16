@@ -118,3 +118,6 @@ with e1 as (select
     
 select * from e1
 
+
+Q10: "SQL-01-010"
+
